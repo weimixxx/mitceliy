@@ -1,4 +1,39 @@
 import socket, pygame, math
+import tkinter as tk
+from tkinter import ttk
+import tkinter.messagebox
+
+
+name = ""
+color = ""
+
+root = tk.Tk()
+root.title("логин")
+root.geometry("300x200")
+
+style = ttk.Style()
+style.theme_use('default')
+
+name_label = tk.Label(root, text='Введи своё именное призвание')
+name_label.pack()
+row = tk.Entry(root, width=30, justify='center')
+row.pack()
+color_label = tk.Label(root, text="выбери текст:")
+color_label.pack()
+colors = ['Maroon', 'DarkRed', 'FireBrick', 'Red', 'Salmon', 'Tomato', 'Coral',
+         'OrangeRed', 'Chocolate', 'SandyBrown', 'DarkOrange', 'Orange',
+         'DarkGoldenrod', 'Goldenrod', 'Gold', 'Olive', 'Yellow', 'YellowGreen',
+         'GreenYellow', 'Chartreuse', 'LawnGreen', 'Green', 'Lime', 'Lime Green',
+         'SpringGreen', 'MediumSpringGreen', 'Turquoise', 'LightSeaGreen',
+         'MediumTurquoise', 'Teal', 'DarkCyan', 'Aqua', 'Cyan', 'Dark Turquoise',
+         'DeepSkyBlue', 'DodgerBlue', 'RoyalBlue', 'Navy', 'DarkBlue', 'MediumBlue']
+combo = ttk.Combobox(root, values=colors, textvariable=color)
+combo.bind("<<ComboboxSelected>>", scroll)
+combo.pack()
+name_btn= tk.Button(root, text="Зайти в игру", command=login)
+name_btn.pack()
+root.mainloop()
+
 
 sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -45,5 +80,3 @@ while run:
 
 
 pygame.quit()
-
-
